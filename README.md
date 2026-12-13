@@ -43,14 +43,15 @@ app/                        โค้ดแอป Flutter
 ทำตาม "คู่มือติดตั้งเครื่องมือเขียนแอปบน Windows" ให้ `flutter doctor` ขึ้น ✓ ที่ Flutter และ Chrome ก่อน แล้ว:
 
 ```powershell
-git clone https://github.com/PeteUraipong/hr.git
-cd hr\app
-flutter create . --platforms=web,windows,android,ios --project-name reedboon_hr
+git clone https://github.com/PeteUraipong/HR.git
+cd HR\app
+flutter create . --platforms=web,android,ios --project-name reedboon_hr
+Remove-Item test\widget_test.dart
 flutter pub get
 flutter run -d chrome --dart-define=SUPABASE_URL=https://xxxx.supabase.co --dart-define=SUPABASE_ANON_KEY=eyJ...
 ```
 
-> `flutter create .` สร้างโฟลเดอร์ android/ ios/ web/ windows/ ให้ (ทำครั้งเดียว ไม่ทับโค้ดใน lib/)
+> `flutter create .` สร้างโฟลเดอร์ android/ ios/ web/ ให้ (ทำครั้งเดียว ไม่ทับโค้ดใน lib/) แต่จะแถมไฟล์ทดสอบตัวอย่าง test\widget_test.dart ที่ใช้กับแอปนี้ไม่ได้ จึงลบทิ้ง
 
 ### 3. เข้าใช้ครั้งแรก
 หน้าแรกของแอปจะให้ **ตั้งบัญชี founder** — ชื่อผู้ใช้ `หรีดบุญ` แล้วตั้งรหัสผ่านเอง (ไม่มีรหัสผ่านฝังในโค้ด)
