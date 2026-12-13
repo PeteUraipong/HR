@@ -45,7 +45,7 @@ app/                        โค้ดแอป Flutter
 ```powershell
 git clone https://github.com/PeteUraipong/HR.git
 cd HR\app
-flutter create . --platforms=web,android,ios --project-name reedboon_hr
+flutter create . --platforms=web,android,ios --project-name leadboon_hr
 Remove-Item test\widget_test.dart
 flutter pub get
 flutter run -d chrome --dart-define=SUPABASE_URL=https://xxxx.supabase.co --dart-define=SUPABASE_ANON_KEY=eyJ...

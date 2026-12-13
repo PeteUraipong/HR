@@ -14,7 +14,7 @@ class AppConfig {
   );
 
   /// อีเมลภายในที่ระบบสร้างให้แต่ละบัญชี (ผู้ใช้ล็อกอินด้วยชื่อผู้ใช้ ไม่ต้องรู้อีเมลนี้)
-  static const emailDomain = 'users.reedboon.app';
+  static const emailDomain = 'users.leadboon.app';
 
   /// ที่เก็บไฟล์ใน Supabase Storage
   static const bucket = 'hr-files';

@@ -11,16 +11,16 @@ import 'ui/theme.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Supabase.initialize(url: AppConfig.supabaseUrl, anonKey: AppConfig.supabaseAnonKey);
-  runApp(const ReedboonApp());
+  runApp(const LeadboonApp());
 }
 
-class ReedboonApp extends StatefulWidget {
-  const ReedboonApp({super.key});
+class LeadboonApp extends StatefulWidget {
+  const LeadboonApp({super.key});
   @override
-  State<ReedboonApp> createState() => _ReedboonAppState();
+  State<LeadboonApp> createState() => _LeadboonAppState();
 }
 
-class _ReedboonAppState extends State<ReedboonApp> {
+class _LeadboonAppState extends State<LeadboonApp> {
   final state = AppState();
 
   @override

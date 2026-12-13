@@ -20,7 +20,7 @@ jobs:
           cache: true
       - name: สร้างโฟลเดอร์แพลตฟอร์ม
         run: |
-          flutter create . --platforms=web,android,ios --project-name reedboon_hr
+          flutter create . --platforms=web,android,ios --project-name leadboon_hr
           rm -f test/widget_test.dart
       - run: flutter pub get
       - name: ตรวจโค้ด
