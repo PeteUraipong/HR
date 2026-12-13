@@ -204,6 +204,7 @@ class _EmployeeFormState extends State<EmployeeForm> {
         'benefits': ctl('pay_benefits').text,
       };
     }
+    if (!mounted) return;
     setState(() => busy = true);
     final ok = await runTask(context, () async {
       await s.sb.rpc('save_employee', params: {'p': p});
