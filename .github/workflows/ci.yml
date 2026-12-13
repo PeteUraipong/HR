@@ -1,0 +1,57 @@
+name: ตรวจโค้ดและ build เว็บ
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  flutter:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: สร้างโฟลเดอร์แพลตฟอร์ม
+        run: flutter create . --platforms=web,android,ios --project-name reedboon_hr
+      - run: flutter pub get
+      - name: ตรวจโค้ด
+        run: flutter analyze --no-fatal-infos
+      - name: build เว็บ
+        run: flutter build web --release
+
+  database:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      PGHOST: localhost
+      PGUSER: postgres
+      PGPASSWORD: postgres
+    steps:
+      - uses: actions/checkout@v4
+      - name: รัน migrations + seed + tests
+        run: |
+          set -e
+          run() { psql -v ON_ERROR_STOP=1 -q -f "$1"; }
+          run supabase/tests/local_auth_stub.sql
+          run supabase/migrations/0001_init.sql
+          run supabase/migrations/0002_notifications_announcements.sql
+          run supabase/migrations/0003_leave_module.sql
+          run supabase/migrations/0005_app_bootstrap.sql
+          run supabase/seed_haribun.sql
+          psql -q -f supabase/tests/leave_test.sql
+          psql -q -f supabase/tests/rls_test.sql
+          psql -q -f supabase/tests/announcements_test.sql
