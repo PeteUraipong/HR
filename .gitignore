@@ -19,3 +19,6 @@ app/ios/Pods/
 *.keystore
 *.jks
 key.properties
+
+# ค่าการเชื่อมต่อ Supabase ของแต่ละเครื่อง
+app/env.json
