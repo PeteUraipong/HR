@@ -208,7 +208,7 @@ class AppState extends ChangeNotifier {
     if (await _emailFor(u) != null) throw Exception('ชื่อผู้ใช้นี้มีคนใช้แล้ว');
     final rnd = Random.secure();
     final tag = List.generate(12, (_) => rnd.nextInt(16).toRadixString(16)).join();
-    await sb.auth.signUp(
+    final res = await sb.auth.signUp(
       email: AppConfig.accountEmail(tag),
       password: password,
       data: {
@@ -217,6 +217,10 @@ class AppState extends ChangeNotifier {
         if (employeeId != null) 'employee_id': employeeId,
       },
     );
+    if (res.session == null) {
+      throw Exception('สร้างบัญชีแล้ว แต่ยังเข้าระบบไม่ได้ เพราะ Supabase ยังเปิด "Confirm email" อยู่ '
+          '— ให้ผู้ดูแลปิดที่ Authentication → Sign In / Providers → Email');
+    }
   }
 
   Future<void> logout() async {
