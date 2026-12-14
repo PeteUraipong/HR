@@ -209,7 +209,7 @@ class AppState extends ChangeNotifier {
     final rnd = Random.secure();
     final tag = List.generate(12, (_) => rnd.nextInt(16).toRadixString(16)).join();
     await sb.auth.signUp(
-      email: 'u$tag@${AppConfig.emailDomain}',
+      email: AppConfig.accountEmail(tag),
       password: password,
       data: {
         'username': u,

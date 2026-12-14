@@ -13,8 +13,18 @@ class AppConfig {
     defaultValue: 'your-anon-key',
   );
 
-  /// อีเมลภายในที่ระบบสร้างให้แต่ละบัญชี (ผู้ใช้ล็อกอินด้วยชื่อผู้ใช้ ไม่ต้องรู้อีเมลนี้)
-  static const emailDomain = 'users.leadboon.app';
+  /// อีเมลจริงของร้าน ใช้สร้างอีเมลภายในให้แต่ละบัญชีแบบ ชื่อ+uXXXX@โดเมน
+  /// (Supabase ยอมรับเฉพาะโดเมนที่มีอยู่จริง; ผู้ใช้ล็อกอินด้วยชื่อผู้ใช้ ไม่ต้องรู้อีเมลนี้
+  /// และเมื่อปิด Confirm email ระบบจะไม่ส่งอีเมลไปหา)
+  static const authEmail = String.fromEnvironment('AUTH_EMAIL', defaultValue: '');
+
+  static String accountEmail(String tag) {
+    final at = authEmail.indexOf('@');
+    if (at <= 0) {
+      throw Exception('ยังไม่ได้ตั้งค่า AUTH_EMAIL ในไฟล์ env.json');
+    }
+    return '${authEmail.substring(0, at)}+u$tag${authEmail.substring(at)}';
+  }
 
   /// ที่เก็บไฟล์ใน Supabase Storage
   static const bucket = 'hr-files';

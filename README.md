@@ -48,7 +48,8 @@ cd HR\app
 flutter create . --platforms=web,android,ios --project-name leadboon_hr
 Remove-Item test\widget_test.dart
 flutter pub get
-flutter run -d chrome --dart-define=SUPABASE_URL=https://xxxx.supabase.co --dart-define=SUPABASE_ANON_KEY=eyJ...
+notepad env.json   # ใส่ {"SUPABASE_URL": "...", "SUPABASE_ANON_KEY": "sb_publishable_...", "AUTH_EMAIL": "อีเมลจริงของร้าน"}
+flutter run -d chrome --dart-define-from-file=env.json
 ```
 
 > `flutter create .` สร้างโฟลเดอร์ android/ ios/ web/ ให้ (ทำครั้งเดียว ไม่ทับโค้ดใน lib/) แต่จะแถมไฟล์ทดสอบตัวอย่าง test\widget_test.dart ที่ใช้กับแอปนี้ไม่ได้ จึงลบทิ้ง
